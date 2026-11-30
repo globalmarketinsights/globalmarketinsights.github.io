@@ -231,3 +231,6 @@ if(pipForm) pipForm.addEventListener("submit",event=>{
   else if(choice!=="rejected") showBanner();
 })();
 
+
+// Alert visitors when community placeholders are not configured yet.
+document.addEventListener("click",function(e){const a=e.target.closest('a[href*="REPLACE_WITH_CHANNEL"]');if(a){e.preventDefault();alert("Community link is not set up yet. Please check back soon.");}});
