@@ -77,7 +77,7 @@ if(!market||!Number.isFinite(risk)||risk<0||risk>100||!Number.isFinite(result)){
 const entry={id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+"-"+String(Math.random()).slice(2),date:document.getElementById("tradeDate").value,market,direction:document.getElementById("direction").value,risk,followed:document.getElementById("followedRules").value,result,unit:document.getElementById("resultUnit").value,lesson:document.getElementById("lesson").value.trim()};
 entries.unshift(entry);saveEntries();render();form.reset();document.getElementById("tradeDate").value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
 });
-function csvField(value){let text=String(value==null?"":value);if(/^[=+@-]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
+function csvField(value){let text=String(value==null?"":value);if(typeof value==="string"&&/^[=+@-]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
 document.getElementById("downloadCsv").addEventListener("click",()=>{
 if(!entries.length){status.textContent="There are no entries to export yet.";return;}
 const headers=["Date","Market / Pair","Direction","Planned Risk (%)","Followed Rules","Result","Result Unit","Lesson Learned"];
