@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free private beginner trading journal to record practice trades, risk plans, rule discipline and lessons on your own device.">
+<meta name="theme-color" content="#08111f">
+<title>Free Beginner Trading Journal &amp; Pre-Trade Discipline Tracker | Global Market Insights</title>
+<link rel="stylesheet" href="assets/style.css?v=trading-journal-20261206-1">
+<style>
+.journal-wrap{max-width:1120px;margin:0 auto;padding:0 20px 48px}.privacy-note{background:#eaf5ff;border:1px solid #b8d8f5;border-radius:14px;padding:16px;line-height:1.65;margin:20px 0}.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.stat-card{background:#fff;border:1px solid #dbe2ea;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(10,25,47,.04)}.stat-card span{display:block;color:#475569;font-size:.9rem}.stat-card strong{display:block;font-size:1.8rem;color:#10194b;margin-top:5px}.journal-panel{background:#fff;border:1px solid #dbe2ea;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 5px 18px rgba(10,25,47,.04)}.journal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.journal-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:#172033}.journal-form input,.journal-form select,.journal-form textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px;font:inherit;background:#fff;color:#172033;min-width:0}.journal-form textarea{min-height:92px;resize:vertical}.journal-form .wide{grid-column:1/-1}.form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.journal-table-wrap{overflow-x:auto}.journal-table{width:100%;border-collapse:collapse;min-width:760px}.journal-table th,.journal-table td{padding:11px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.journal-table th{background:#f8fafc;color:#172033}.journal-table td{font-size:.94rem}.delete-entry{border:1px solid #cbd5e1;background:#fff;color:#8b1d1d;border-radius:8px;padding:6px 9px;cursor:pointer;font:inherit}.empty-state{color:#475569;padding:18px 0}.journal-disclaimer{background:#fff8e7;border:1px solid #f2d48b;border-radius:14px;padding:18px;line-height:1.65;margin:20px 0}.small-muted{font-size:.9rem;color:#475569}.status-message{min-height:1.5em;color:#17633f;font-weight:700}
+@media(max-width:650px){.journal-wrap{padding-left:14px;padding-right:14px}.stats-grid{grid-template-columns:1fr}.journal-form{grid-template-columns:1fr}.journal-form .wide{grid-column:auto}.journal-panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="container nav"><a class="brand" href="index.html"><span class="logo">GMI</span><span>GLOBAL MARKET<br><span class="small">INSIGHTS</span></span></a><input type="checkbox" id="mobile-menu-toggle"><label class="menu-toggle-label" for="mobile-menu-toggle"><span class="menu-text">Menu ☰</span><span class="close-text">Close ✕</span></label><nav class="navlinks"><a href="index.html">Home</a><a href="crypto.html">Crypto</a><a href="forex.html">Forex</a><a href="tools.html">Tools</a><a href="learn.html">Academy</a><a href="guides.html">Guides</a><a href="chart-patterns.html">Chart Patterns</a><a class="active" href="journal.html">Trading Journal</a><a href="crypto-made-simple.html">eBooks</a></nav></div></header>
+<main>
+<div class="container page-hero"><span class="eyebrow">Free · Private · No account needed</span><h1>Free Beginner Trading Journal &amp; Pre-Trade Discipline Tracker</h1><p class="lead">Record your practice decisions, planned risk, rule-following and lessons. Use the journal to review your process—not to chase wins or predict future results.</p></div>
+<div class="journal-wrap">
+<div class="privacy-note"><strong>Your entries stay on this device.</strong> This journal saves records in this browser's local storage. It does not send entries to Global Market Insights or a server. Anyone with access to this browser profile or device may be able to view them. Clearing browser data, using private browsing or changing devices may remove or hide saved entries. Download a CSV backup if you want to keep a copy.</div>
+<div class="stats-grid" aria-live="polite"><div class="stat-card"><span>Total Trades</span><strong id="totalTrades">0</strong></div><div class="stat-card"><span>Win Rate</span><strong id="winRate">—</strong></div><div class="stat-card"><span>Rule-Discipline Score</span><strong id="disciplineScore">—</strong></div></div>
+<section class="journal-panel"><h2>Add a practice trade</h2><p class="small-muted">Use the same unit consistently when comparing results. A positive result is counted as a win; a negative result is counted as a loss; zero is excluded from the win-rate calculation.</p>
+<form id="journalForm" class="journal-form">
+<label>Date<input id="tradeDate" name="date" type="date" required></label>
+<label>Market / Pair<input id="marketPair" name="market" type="text" maxlength="40" placeholder="e.g. BTC/USDT, EUR/USD" required></label>
+<label>Direction<select id="direction" name="direction"><option value="Buy">Buy</option><option value="Sell">Sell</option></select></label>
+<label>Planned Risk (%)<input id="plannedRisk" name="risk" type="number" min="0" max="100" step="0.01" placeholder="e.g. 1" required></label>
+<label>Followed Rules?<select id="followedRules" name="followed"><option value="Yes">Yes</option><option value="No">No</option></select></label>
+<label>Result<select id="resultUnit" name="unit"><option value="R">R-multiple</option><option value="$">US dollars ($)</option></select></label>
+<label>Result value (positive or negative)<input id="resultValue" name="result" type="number" step="any" placeholder="e.g. 1.5 or -1" required></label>
+<label class="wide">Lesson learned<textarea id="lesson" name="lesson" maxlength="1000" placeholder="What did you follow well? What would you change next time?"></textarea></label>
+<div class="wide form-actions"><button class="btn primary" type="submit">Save Practice Trade</button><button class="btn" id="downloadCsv" type="button">Download CSV</button></div>
+<p class="wide status-message" id="statusMessage" role="status" aria-live="polite"></p>
+</form></section>
+<section class="journal-panel"><h2>Your saved entries</h2><p class="small-muted">Entries are shown on this device only. You can remove an individual record below.</p><div id="emptyState" class="empty-state">No entries yet. Add your first practice trade above.</div><div class="journal-table-wrap"><table class="journal-table" id="journalTable" hidden><thead><tr><th>Date</th><th>Market / Pair</th><th>Direction</th><th>Risk %</th><th>Rules followed</th><th>Result</th><th>Lesson learned</th><th>Action</th></tr></thead><tbody id="journalRows"></tbody></table></div></section>
+<div class="journal-disclaimer"><strong>Educational disclaimer:</strong> This journal is a practice and self-review tool for educational discipline only. It does not provide trading signals, financial advice or recommendations. Demo results do not predict live outcomes. Crypto and leveraged forex trading can result in substantial losses, including loss of all capital committed. Never trade money needed for essentials.</div>
+<section class="journal-panel"><h2>Useful next steps</h2><p>Review your planned risk with the <a href="tools.html#position-form">Position Size Calculator</a>, study <a href="chart-patterns.html">candlestick and chart patterns</a>, or explore <a href="demo-accounts.html">demo-account information</a> before any live-market decision. The demo page contains Bybit and XM partner links; Global Market Insights may earn a commission from qualifying activity.</p><p><a href="https://whatsapp.com/channel/0029Vb9AwRA4IBh60Yaep30a" target="_blank" rel="noopener">Follow the Global Market Insights WhatsApp Channel ↗</a></p></section>
+</div></main>
+<footer><div class="container footer-grid"><div><strong>Global Market Insights</strong><p class="small">Clear, beginner-friendly education about crypto, forex and global markets.</p></div><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="disclaimer.html">Disclaimer</a><a href="privacy.html">Privacy</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a></div></div><div class="container small">© <span id="year"></span> Global Market Insights. All rights reserved.</div></footer>
+<aside class="mobile-community-cta" aria-label="WhatsApp community invitation"><a href="https://whatsapp.com/channel/0029Vb9AwRA4IBh60Yaep30a" target="_blank" rel="noopener">Join the WhatsApp Channel <span>↗</span></a></aside>
+<script src="assets/site.js?v=trading-journal-20261206-1"></script>
+<script>
+(function(){
+"use strict";
+const STORAGE_KEY="gmi_trading_journal_v1";
+const form=document.getElementById("journalForm");
+const rows=document.getElementById("journalRows");
+const table=document.getElementById("journalTable");
+const empty=document.getElementById("emptyState");
+const status=document.getElementById("statusMessage");
+const today=new Date();
+document.getElementById("tradeDate").value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+let entries=[];
+function readEntries(){try{const saved=localStorage.getItem(STORAGE_KEY);const parsed=saved?JSON.parse(saved):[];return Array.isArray(parsed)?parsed.filter(item=>item&&typeof item==="object"&&typeof item.id==="string"):[];}catch(error){status.textContent="This browser could not read saved entries. Check browser storage settings.";return [];}}
+function saveEntries(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(entries));status.textContent="Saved privately in this browser on this device.";}catch(error){status.textContent="Could not save. Browser storage may be full or disabled. Download a CSV backup if entries are visible.";}}
+function makeCell(value){const td=document.createElement("td");td.textContent=value==null?"":String(value);return td;}
+function render(){
+rows.replaceChildren();
+entries.forEach(entry=>{
+const tr=document.createElement("tr");
+tr.append(makeCell(entry.date),makeCell(entry.market),makeCell(entry.direction),makeCell(Number(entry.risk).toString()+"%"),makeCell(entry.followed),makeCell(Number(entry.result).toString()+" "+entry.unit),makeCell(entry.lesson));
+const action=document.createElement("td");const remove=document.createElement("button");remove.type="button";remove.className="delete-entry";remove.textContent="Delete";remove.setAttribute("aria-label","Delete entry for "+entry.market+" on "+entry.date);remove.addEventListener("click",()=>{if(!window.confirm("Delete this journal entry from this browser?"))return;entries=entries.filter(item=>item.id!==entry.id);saveEntries();render();});action.append(remove);tr.append(action);rows.append(tr);
+});
+table.hidden=entries.length===0;empty.hidden=entries.length!==0;
+document.getElementById("totalTrades").textContent=String(entries.length);
+const closed=entries.filter(item=>Number(item.result)!==0);
+const wins=closed.filter(item=>Number(item.result)>0).length;
+document.getElementById("winRate").textContent=closed.length?((wins/closed.length)*100).toFixed(1)+"%":"—";
+const followed=entries.filter(item=>item.followed==="Yes").length;
+document.getElementById("disciplineScore").textContent=entries.length?((followed/entries.length)*100).toFixed(1)+"%":"—";
+}
+form.addEventListener("submit",event=>{
+event.preventDefault();
+const risk=Number(document.getElementById("plannedRisk").value);
+const result=Number(document.getElementById("resultValue").value);
+const market=document.getElementById("marketPair").value.trim();
+if(!market||!Number.isFinite(risk)||risk<0||risk>100||!Number.isFinite(result)){status.textContent="Please check the market, risk percentage and result fields.";return;}
+const entry={id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+"-"+String(Math.random()).slice(2),date:document.getElementById("tradeDate").value,market,direction:document.getElementById("direction").value,risk,followed:document.getElementById("followedRules").value,result,unit:document.getElementById("resultUnit").value,lesson:document.getElementById("lesson").value.trim()};
+entries.unshift(entry);saveEntries();render();form.reset();document.getElementById("tradeDate").value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+});
+function csvField(value){let text=String(value==null?"":value);if(/^[=+@-]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
+document.getElementById("downloadCsv").addEventListener("click",()=>{
+if(!entries.length){status.textContent="There are no entries to export yet.";return;}
+const headers=["Date","Market / Pair","Direction","Planned Risk (%)","Followed Rules","Result","Result Unit","Lesson Learned"];
+const lines=[headers,...entries.map(e=>[e.date,e.market,e.direction,e.risk,e.followed,e.result,e.unit,e.lesson])].map(line=>line.map(csvField).join(","));
+const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="global-market-insights-trading-journal.csv";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);status.textContent="CSV export prepared. Keep the file somewhere private.";
+});
+entries=readEntries();render();
+})();
+</script>
+</body></html>
