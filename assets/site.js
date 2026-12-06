@@ -5,7 +5,7 @@
   const links=[
     ["Home","index.html"],["Crypto","crypto.html"],["Forex","forex.html"],
     ["Tools","tools.html"],["Academy","learn.html"],["Guides","guides.html"],
-    ["Reviews","reviews.html"],["eBooks","crypto-made-simple.html"],["Search","search.html"],
+    ["Reviews","reviews.html"],["eBooks","crypto-made-simple.html"],["Chart Patterns","chart-patterns.html"],["Trading Journal","journal.html"],["Search","search.html"],
     ["Partners","partners.html"],["Insights","insights.html"],["Opportunities","opportunities.html"],
     ["Resources","resources.html"],["Downloads","downloads.html"],["Services","services.html"],
     ["Advertise","advertise.html"],["About","about.html"],["Contact","contact.html"]
